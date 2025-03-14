@@ -117,7 +117,7 @@ $app->post('/disconnected',function(Request $request, Response $response){
     return $response->withHeader('Access-Control-Allow-Origin','*')
                     ->withStatus(200);
 });
-
+/*
 $app->get('/database',function(Request $request, Response $response){
     try{
         (new DatabaseScript())->executeScript();
@@ -128,7 +128,7 @@ $app->get('/database',function(Request $request, Response $response){
     return $response->withHeader('Access-Control-Allow-Origin','*')
         ->withStatus(200);
 });
-
+ */
 
 // Run app
 $app->run();

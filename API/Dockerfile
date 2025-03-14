@@ -6,6 +6,14 @@ WORKDIR /var/www/html/Config
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 RUN composer update && composer install
 WORKDIR ../
+ARG USER
+ARG PASSWORD
+ARG DATABASE
+ARG HOST
+ENV USER=$USER \
+    PASSWORD=$PASSWORD \
+    DATABASE=$DATABASE \
+    HOST=$HOST
 RUN a2enmod rewrite
 RUN a2enmod actions
 RUN service apache2 restart
